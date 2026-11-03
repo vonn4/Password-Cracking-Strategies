@@ -1,0 +1,3 @@
+# Synthetic demonstration inputs, not course hashes
+alice be76331b95dfc399cd776d2fc68021e0db03cc4f
+bob a295e0bdde1938d1fbfd343e5a3e569e868e1465

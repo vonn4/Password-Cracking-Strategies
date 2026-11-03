@@ -1,37 +1,44 @@
 # Password Cracking Strategies
 
-An educational, Python-first **offline SHA-1 password recovery and search-strategy benchmarking** project for UMKC CS 426 Network Security (Fall 2026).
+A Python-first **offline password recovery and strategy benchmarking** project for UMKC CS 426 Network Security (Fall 2026).
 
-## Goals
-- Compare numeric, dictionary, multiword, and word-plus-digit candidate strategies.
-- Evaluate search order, pruning, throughput, and recovery coverage.
-- Build reproducible tests, structured experiment logs, and a clear technical report.
+The project compares numeric, dictionary, word-plus-digit, and multiword candidate generation against authorized SHA-1 test hashes. It emphasizes search-space analysis, reproducible experiments, software testing, and performance engineering.
 
-## Scope and ethics
-This repository is for an instructor-authorized offline password recovery exercise using provided hashes or synthetic test data. Do not use it against accounts, systems, or credential sets without permission. Project-specific hashes, dictionary files, and recovered passwords are intentionally **not committed**, even while the repository is private; deleting sensitive data later would not erase it from Git history.
+> **Authorized research only.** Run this software only against hashes supplied for a permitted exercise or synthetic fixtures.
 
-## Getting started
-Requires Python 3.11+; no third-party runtime dependencies.
+## Setup
+
+Python 3.10+ required. No third-party runtime dependencies.
 
 ```bash
-python -m pip install -e '.[dev]'
-python -m pytest
-python -m password_strategy_lab --help
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -m password_strategy_lab --hashes examples/demo_hashes.txt --dictionary examples/demo_words.txt --strategy dictionary
 ```
 
-Copy instructor files into `data/` locally (not tracked). Use the small synthetic datasets in `examples/` for initial tests.
+For class experiments, place instructor-provided data in your local `data/` folder. **Do not commit course hashes, the course dictionary, recovered plaintext, or experiment exports.** Removing them before publishing would not remove them from Git history.
 
-## Architecture
-Python coordinates input validation, strategy generators, SHA-1 comparisons (`hashlib`), timing, and results. Optional multiprocessing or C++ acceleration will be considered **only if measurements justify it**. Each strategy yields candidate strings; the shared engine owns verification and reporting.
+## Design
 
-## Collaboration
-- `feature/core` — Victor: infrastructure, integration, tests, report coordination
-- `feature/numeric` — Peter: numeric and dictionary-plus-digits approaches
-- `feature/dictionary` — Cerilo: dictionary and multiword approaches
+- `src/password_strategy_lab/loaders.py`: validated input parsing
+- `src/password_strategy_lab/engine.py`: digest comparisons, bounded execution, and metrics
+- `src/password_strategy_lab/strategies/`: independent candidate generators
+- `tests/`: unit tests
+- `examples/`: synthetic demonstration fixtures
+- `docs/`: experiment records and team coordination
 
-Use pull requests into `main`; document benchmark methods and results. Assignments are proposed until confirmed by all collaborators.
+Strategies generate candidate strings; the shared engine computes SHA-1 and matches remaining targets. C++ is optional and will be considered only after measuring bottlenecks.
 
-**Course deadline:** December 2, 2026. Internal baseline milestone: November 6, 2026.
+## Contributors and proposed workstreams
 
-## Portfolio publication
-Before changing visibility to public, verify all tracked history, artifacts, branches, issues, and discussions contain only publishable or synthetic data, and obtain agreement from all contributors. Use a clean public-history repository if necessary.
+- **Victor Olatunji** — core architecture, CLI, integration, tests, and report coordination (`feature/core`)
+- **Peter Okeke** — numeric and word-plus-digit strategies (`feature/numeric`)
+- **Cerilo Yousif** — dictionary and multiword strategies (`feature/dictionary`)
+
+Contributors should confirm assignments. Submit changes by pull request.
+
+**Course submission deadline:** December 2, 2026. **Internal first milestone:** November 6, 2026.
+
+## Portfolio readiness
+
+Keep the class repository private until all collaborators agree on publication and every Git object, branch, issue, artifact, and screenshot has been reviewed for private data. Prefer a new clean-history public repository featuring synthetic inputs, benchmarks, tests, and a technical retrospective.

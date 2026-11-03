@@ -1,0 +1,22 @@
+# Course data and recovered results are not tracked, even while private
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+*.hashes
+*.recovered
+*.secrets
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+# local environment
+.env
+.DS_Store
+.idea/
+.vscode/
