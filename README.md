@@ -1,44 +1,40 @@
 # Password Cracking Strategies
 
-A Python-first **offline password recovery and strategy benchmarking** project for UMKC CS 426 Network Security (Fall 2026).
+Python-first **offline SHA-1 password recovery and strategy benchmarking** for UMKC CS 426 Network Security (Fall 2026). Built as an educational exercise with instructor-provided or synthetic hashes. Work only with authorized materials.
 
-The project compares numeric, dictionary, word-plus-digit, and multiword candidate generation against authorized SHA-1 test hashes. It emphasizes search-space analysis, reproducible experiments, software testing, and performance engineering.
+**Course deadline: Wednesday, December 2, 2026.** **Team implementation sprint: Tuesday, December 1, 2026.** The exact Canvas submission time has not been verified.
 
-> **Authorized research only.** Run this software only against hashes supplied for a permitted exercise or synthetic fixtures.
+## Start here — all three teammates
+**[December 1 Sprint Plan and exact commands](docs/TEAM_PLAN.md)** · [GitHub Issues](../../issues) · [Shared Google Doc](https://docs.google.com/document/d/1iOem-sWrVUP7DagyFfkhNxSMylsDKHlMnNuPYfwPGx4/edit)
 
-## Setup
-
-Python 3.10+ required. No third-party runtime dependencies.
-
-```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m password_strategy_lab --hashes examples/demo_hashes.txt --dictionary examples/demo_words.txt --strategy dictionary
+### Windows / PowerShell quick start
+Requires Python 3.10+ and Git.
+```powershell
+git clone https://github.com/vonn4/Password-Cracking-Strategies.git
+cd Password-Cracking-Strategies
+py -m pip install -e .
+py -m unittest discover -s tests -v
+py -m password_strategy_lab --hashes examples/demo_hashes.txt --dictionary examples/demo_words.txt --strategy dictionary
 ```
+For macOS/Linux use `python3` in place of `py`. Teammates must first accept invitations to this **private** repository.
 
-For class experiments, place instructor-provided data in your local `data/` folder. **Do not commit course hashes, the course dictionary, recovered plaintext, or experiment exports.** Removing them before publishing would not remove them from Git history.
+### Course runs (files supplied locally)
+Copy `passwords.txt` and `dictionary.txt` into the untracked `data/` directory:
+```powershell
+py -m password_strategy_lab --hashes data/passwords.txt --dictionary data/dictionary.txt --strategy dictionary --verify-control
+py -m password_strategy_lab --hashes data/passwords.txt --dictionary data/dictionary.txt --strategy numeric --max-digits 4 --max-candidates 100000
+```
+`--verify-control` checks User 1 against `123456`. The CLI currently supports `dictionary` and `numeric`; other strategy selectors are part of the December 1 integration. The numeric run is **bounded**, not an exhaustive search of ten-digit passwords.
 
-## Design
+### Architecture and ownership
+- **Victor:** `engine.py`, `loaders.py`, `__main__.py`, integration, experimental results, and final report; branch `feature/core`
+- **Peter:** `strategies/numeric.py` and `strategies/mixed.py`, associated tests and benchmarks; branch `feature/numeric`
+- **Cerilo:** `strategies/dictionary.py` (single/multiword), associated tests and benchmarks; branch `feature/dictionary`
 
-- `src/password_strategy_lab/loaders.py`: validated input parsing
-- `src/password_strategy_lab/engine.py`: digest comparisons, bounded execution, and metrics
-- `src/password_strategy_lab/strategies/`: independent candidate generators
-- `tests/`: unit tests
-- `examples/`: synthetic demonstration fixtures
-- `docs/`: experiment records and team coordination
+Each generator lazily yields candidates; the core owns SHA-1 hashing, digest matching, and timing. **Python only unless profiling proves an accelerator necessary.**
 
-Strategies generate candidate strings; the shared engine computes SHA-1 and matches remaining targets. C++ is optional and will be considered only after measuring bottlenecks.
+### Confidentiality and portfolio
+`data/*` and `results/*` are ignored by Git. Do **not** commit instructor hashes, course dictionaries, recovered passwords, or plaintext logs, even while private: they remain in history after deletion. Do not post sensitive experimental results to issues. A future public portfolio version should use synthetic datasets and a clean history, with all team members' agreement.
 
-## Contributors and proposed workstreams
-
-- **Victor Olatunji** — core architecture, CLI, integration, tests, and report coordination (`feature/core`)
-- **Peter Okeke** — numeric and word-plus-digit strategies (`feature/numeric`)
-- **Cerilo Yousif** — dictionary and multiword strategies (`feature/dictionary`)
-
-Contributors should confirm assignments. Submit changes by pull request.
-
-**Course submission deadline:** December 2, 2026. **Internal first milestone:** November 6, 2026.
-
-## Portfolio readiness
-
-Keep the class repository private until all collaborators agree on publication and every Git object, branch, issue, artifact, and screenshot has been reviewed for private data. Prefer a new clean-history public repository featuring synthetic inputs, benchmarks, tests, and a technical retrospective.
+### Contributing
+Work in the existing feature branch, run `py -m unittest discover -s tests -v`, push and open a pull request into `main`. Victor reviews integration. Record measured claims in the [shared Google Doc](https://docs.google.com/document/d/1iOem-sWrVUP7DagyFfkhNxSMylsDKHlMnNuPYfwPGx4/edit). The final report includes all three names; one person submits it and the code on Canvas.
