@@ -35,7 +35,7 @@ def run_experiment(
     remaining: dict[str, list[str]] = {}
     for uid, digest in targets.items():
         remaining.setdefault(digest, []).append(uid)
-    seen: set[str] = set()
+    # Keep duplicate tracking bounded during multi-million-candidate searches.\n    seen: set[str] = set()\n    max_seen = 250_000
     start = time.perf_counter()
     try:
         for candidate in candidates:
@@ -50,7 +50,7 @@ def run_experiment(
                 continue
             if candidate in seen:
                 continue
-            seen.add(candidate)
+            if len(seen) < max_seen:\n                seen.add(candidate)
             result.attempts += 1
             digest = sha1_hex(candidate)
             for uid in remaining.pop(digest, []):
