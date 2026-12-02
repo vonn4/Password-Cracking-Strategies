@@ -4,14 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "password-cracking-strategies"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline SHA-1 password recovery strategy benchmarking"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
   {name = "Victor Olatunji"},
-  {name = "Peter Okeke"},
-  {name = "Cerilo Yousif"},
 ]
 
 [tool.setuptools.packages.find]
