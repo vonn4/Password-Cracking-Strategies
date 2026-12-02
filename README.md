@@ -2,7 +2,8 @@
 
 Python-first **offline SHA-1 password recovery and search-strategy benchmarking** developed for UMKC CS426 Network Security (Fall 2026).
 
-**Author:** Victor Olatunji  
+**Project team:** Victor Olatunji, Peter Okeke, Cerilo Yousif  
+**Current implementation machine/operator:** Victor Olatunji  
 **Course deadline:** December 2, 2026 (verify the exact Canvas cutoff time).
 
 > Authorized educational exercise only. Use only instructor-supplied or synthetic offline test hashes.
@@ -56,13 +57,13 @@ Set `--max-candidates` carefully. It is a **per-strategy** limit. Large searches
 - `src/password_strategy_lab/__main__.py`: command-line experiment runner
 - `tests/`: automated unit tests
 - `examples/`: synthetic test inputs
-- `docs/SOLO_CHECKLIST.md`: VS Code setup, run plan, and submission checklist
+- `docs/ONE_DEVICE_CHECKLIST.md`: VS Code setup, run plan, and submission checklist
 - `results/`: local experiment summaries, ignored by Git
 
 The implementation is Python-only. No C++ compilation or external password-cracking software is required.
 
 ## Submission and portfolio
 
-Complete the [course report](https://docs.google.com/document/d/1iOem-sWrVUP7DagyFfkhNxSMylsDKHlMnNuPYfwPGx4/edit) with measured results, strategy explanations, computer specifications, limitations, and verification evidence. Include the code in the Canvas submission. Confirm the number of authors and actual contributions before submission.
+Complete the [course report](https://docs.google.com/document/d/1iOem-sWrVUP7DagyFfkhNxSMylsDKHlMnNuPYfwPGx4/edit) with measured results, strategy explanations, computer specifications, limitations, and verification evidence. Include the code in the Canvas submission. List all three team members in the report, but describe actual contributions truthfully. The current implementation and experiments are being performed by Victor on one computer.
 
 Do not track instructor-provided inputs, recovered plaintext, or logs containing them. Before making any portfolio version public, thoroughly audit repository **history**, branches, issues, and workflow artifacts. Prefer a fresh public repository with a clean commit history, synthetic data, and the technical retrospective.
