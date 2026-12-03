@@ -60,6 +60,8 @@ Set `--max-candidates` carefully. It is a **per-strategy** limit. Large searches
 - `docs/ONE_DEVICE_CHECKLIST.md`: VS Code setup, run plan, and submission checklist
 - `results/`: local experiment summaries, ignored by Git
 
+**Repository visibility: public.** Do not include instructor-provided hashes, recovered plaintexts, or restricted report-sharing links in this repository.
+
 The implementation is Python-only. No C++ compilation or external password-cracking software is required.
 
 ## Verified recovery results (December 2, 2026)
@@ -73,12 +75,12 @@ The team recovered **16 of 20 unique SHA-1 passwords (80%)** in the authorized c
 | Word + 1–5 digits | 619,671,580 | 1,306.38424 | 4, 9, 11, 17, 18 |
 | Two-word concatenations | 30,591,423 | 54.00689 | 6, 14, 15, 19 |
 
-Further *bounded* search attempts included 300 million original-order three-word candidates (0 hits); a curated 343 million short-word triples (0 hits); 53.9 million curated two-word-plus-digit candidates (0 hits); and a time-bounded distributed ten-digit numeric sample of 1,716,055,441 candidates (0 hits). These subsets were **not exhaustive** of the full three-word, multiword-plus-digit, or ten-digit spaces. Full experiment methods and limitations are documented in the [final report](https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit).
+Further *bounded* search attempts included 300 million original-order three-word candidates (0 hits); a curated 343 million short-word triples (0 hits); 53.9 million curated two-word-plus-digit candidates (0 hits); and a time-bounded distributed ten-digit numeric sample of 1,716,055,441 candidates (0 hits). These subsets were **not exhaustive** of the full three-word, multiword-plus-digit, or ten-digit spaces. Full experiment methods and limitations are documented in the final instructor-only report.
 
 Input `data/` and local result `results/` folders remain Git-ignored. Do not commit instructor-provided hashes, dictionary, local sensitive plaintext matches, or test logs.
 
 ## Submission and portfolio
 
-Use the [final CS426 project report](https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit) (16/20, 80%) with measured results, strategy explanations, limitations, and verification evidence. Include the code in the Canvas submission. List all three team members in the report, but describe actual contributions truthfully. The current implementation and experiments are being performed by Victor on one computer.
+Use the final instructor-only CS426 project report (16/20, 80%) with measured results, strategy explanations, limitations, and verification evidence. Include the code in the Canvas submission. List all three team members in the report, but describe actual contributions truthfully. The current implementation and experiments are being performed by Victor on one computer.
 
 Do not track instructor-provided inputs, recovered plaintext, or logs containing them. Before making any portfolio version public, thoroughly audit repository **history**, branches, issues, and workflow artifacts. Prefer a fresh public repository with a clean commit history, synthetic data, and the technical retrospective.
