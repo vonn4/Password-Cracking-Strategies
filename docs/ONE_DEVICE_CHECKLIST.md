@@ -4,8 +4,10 @@
 **Current implementer/operator:** Victor Olatunji, on one Windows laptop.  
 **Deadline:** December 2, 2026; verify exact Canvas cutoff.  
 **Repo:** https://github.com/vonn4/Password-Cracking-Strategies  
-**Final report:** https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit
+**Final report:** instructor-only Google Doc (not linked from this public repository)
 **Verified final recovery:** 16/20 (80%); unresolved IDs 7, 12, 16, 20.
+
+**This repository is public. Keep the instructor-only report and recovered plaintexts out of GitHub.**
 
 This remains a team project. A single device is used for rapid implementation and experiments. Do not claim code, testing, or writing was done by another member unless that member actually contributed.
 
@@ -68,7 +70,7 @@ Verified unique recovery: **16/20**. Expanded numeric search up to 9 digits reco
 
 ## Step 6 — Report and Canvas
 
-Use the [final submission Google Doc](https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit). Include all three members on the title page, note that implementation and experimental execution occurred on Victor's device, and record actual contributions accurately. Include problem statement, instructor constraints, implementation, attack ordering, hash validation, experiment settings, measured results, comparison, limitations, and conclusion.
+Use the final instructor-only Google Doc. Include all three members on the title page, note that implementation and experimental execution occurred on Victor's device, and record actual contributions accurately. Include problem statement, instructor constraints, implementation, attack ordering, hash validation, experiment settings, measured results, comparison, limitations, and conclusion.
 
 Save/export the report in the required format, package required code and inputs according to the professor's instructions, verify the final archive, and submit to Canvas before the exact deadline.
 
