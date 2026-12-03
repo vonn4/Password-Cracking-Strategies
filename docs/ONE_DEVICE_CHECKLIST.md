@@ -4,7 +4,8 @@
 **Current implementer/operator:** Victor Olatunji, on one Windows laptop.  
 **Deadline:** December 2, 2026; verify exact Canvas cutoff.  
 **Repo:** https://github.com/vonn4/Password-Cracking-Strategies  
-**Report:** https://docs.google.com/document/d/1iOem-sWrVUP7DagyFfkhNxSMylsDKHlMnNuPYfwPGx4/edit
+**Final report:** https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit
+**Verified final recovery:** 16/20 (80%); unresolved IDs 7, 12, 16, 20.
 
 This remains a team project. A single device is used for rapid implementation and experiments. Do not claim code, testing, or writing was done by another member unless that member actually contributed.
 
@@ -61,9 +62,13 @@ A verified User 1 control does not automatically count as recovered by a generat
 
 These separate runs may overlap previously recovered IDs. Deduplicate results before reporting an overall recovery count. Never assume a bounded search is exhaustive. Avoid full ten-digit and three-word sweeps without checking feasibility.
 
+## Recorded final experiments
+
+Verified unique recovery: **16/20**. Expanded numeric search up to 9 digits recovered IDs 1, 2, 3, 5, 8; the word-plus-five-digit search recovered IDs 4, 9, 11, 17, 18; single dictionary recovered IDs 6, 10, 13; two-word search recovered IDs 6, 14, 15, 19. Deduplicate User 6. Several capped three-word, two-word-plus-digit, and ten-digit sample searches produced no additional recovery; do not label these exhaustive. Experiment metrics and limitations are in the final report. The results are **documented measurements** from the user's Windows laptop, not synthetic demonstrations.
+
 ## Step 6 — Report and Canvas
 
-Use the shared Google Doc. Include all three members on the title page, note that implementation and experimental execution occurred on Victor's device, and record actual contributions accurately. Include problem statement, instructor constraints, implementation, attack ordering, hash validation, experiment settings, measured results, comparison, limitations, and conclusion.
+Use the [final submission Google Doc](https://docs.google.com/document/d/1SCRuP7sNW7_jTiOdUdnn8B6Tlp6ZncXac-CI8OVzOTA/edit). Include all three members on the title page, note that implementation and experimental execution occurred on Victor's device, and record actual contributions accurately. Include problem statement, instructor constraints, implementation, attack ordering, hash validation, experiment settings, measured results, comparison, limitations, and conclusion.
 
 Save/export the report in the required format, package required code and inputs according to the professor's instructions, verify the final archive, and submit to Canvas before the exact deadline.
 
